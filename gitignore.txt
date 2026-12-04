@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*_validation_report*.csv
+.env
+.DS_Store
