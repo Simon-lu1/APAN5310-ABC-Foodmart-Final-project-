@@ -69,7 +69,7 @@ Expected result: 1,017,881 rows loaded.
 
 ## ER diagram
 
-- PDF: [`docs/erd/ABC_Foodmart_ERD.pdf`](docs/erd/ABC_Foodmart_ERD.pdf)
+- PDF:ERD/ABC_Foodmart_ERD.pdf
 - Lucidchart: https://lucid.app/lucidchart/ed78231a-e66d-40d0-a8e1-93fe4417fd21/edit?invitationId=inv_ba6fb8c6-0ba9-4822-bb11-bcabe5e01ce5
 
 ## Data source
