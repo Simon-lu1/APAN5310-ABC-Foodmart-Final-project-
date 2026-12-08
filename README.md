@@ -14,24 +14,24 @@ with a Python ETL pipeline, a reporting layer and a draft executive dashboard.
 ## Repository layout
 
 ```
-sql/
+SQL/
   01_tables.sql            16 tables (3NF): keys, constraints, indexes
   02_triggers.sql          9 triggers (business rules a CHECK cannot express)
   03_views.sql             8 analysis views (revenue, reorder point, lead time, ...)
   04_reporting_layer.sql   5 materialized views, access roles, analyst query library
-etl/
+                           (all 17 queries: M1-M4, C1-C4, I1-I5, D1-D4)
+ETL/
   abc_foodmart_etl.py      cleans and loads the CSV files, then refreshes the views
-queries/
+Queries/
   master_data_queries.sql  analytical queries, Part 1 (shelf space, stores, pack sizes)
-dashboard/
+Dashboard/
   build_group_dashboard.py one HTML page, one tab per part (reads as dashboard_read)
   build_*_dashboard.py     each part's SQL and charts
   group5_dashboard_draft.html
-data/cmu/                  source CSV files (CMU MLIP data-quality repo, clean set)
-docs/
-  erd/                     ER diagram (PDF, PNG, SVG), the script that draws it,
-                           and the Lucidchart import query
-  checkpoints/             Checkpoint 4 data plan, Checkpoint 5 interaction plan
+  Figure 8.x ... .png      Metabase screenshots used in the report
+data/cmu/                  the 11 source CSV files (CMU MLIP data-quality repo, clean set)
+ERD/                       ER diagram (PDF and PNG)
+Checkpoint/                checkpoint submissions
 ```
 
 ## How to run
@@ -41,16 +41,16 @@ Requirements: PostgreSQL 14 or later (tested on 16), and Python 3.10 or later wi
 
 ```bash
 createdb abc_foodmart
-psql -d abc_foodmart -f sql/01_tables.sql       # WARNING: drops and recreates all tables
-psql -d abc_foodmart -f sql/02_triggers.sql
-psql -d abc_foodmart -f sql/03_views.sql
-python etl/abc_foodmart_etl.py                  # loads data/cmu (about 30 s)
-psql -d abc_foodmart -f sql/04_reporting_layer.sql
-python dashboard/build_group_dashboard.py       # writes dashboard/group5_dashboard_draft.html
+psql -d abc_foodmart -f SQL/01_tables.sql       # WARNING: drops and recreates all tables
+psql -d abc_foodmart -f SQL/02_triggers.sql
+psql -d abc_foodmart -f SQL/03_views.sql
+python ETL/abc_foodmart_etl.py                  # loads data/cmu (about 30 s)
+psql -d abc_foodmart -f SQL/04_reporting_layer.sql
+python Dashboard/build_group_dashboard.py       # writes Dashboard/group5_dashboard_draft.html
 ```
 
 - Use `--dsn "host=... dbname=... user=..."` to point the Python scripts at another database.
-- The ETL loads in the order master → sales → delivery → inventory. To reload one part, run `python etl/abc_foodmart_etl.py --only sales`.
+- The ETL loads in the order master → sales → delivery → inventory. To reload one part, run `python ETL/abc_foodmart_etl.py --only sales`.
 - After every load, the ETL refreshes the five materialized views (`REFRESH ... CONCURRENTLY`).
 - Rejected rows are written to `*_validation_report.csv` in the current folder.
 
@@ -69,7 +69,7 @@ Expected result: 1,017,881 rows loaded.
 
 ## ER diagram
 
-- PDF: https://github.com/Simon-lu1/APAN5310-ABC-Foodmart-Final-project-/blob/16c3a28c3817f7a511c4549900b7d9b11fa067be/ERD/ABC_Foodmart_ERD.pdf
+- PDF: https://github.com/Simon-lu1/APAN5310-ABC-Foodmart-Final-project-/blob/main/ERD/ABC_Foodmart_ERD.pdf
 - Lucidchart: https://lucid.app/lucidchart/ed78231a-e66d-40d0-a8e1-93fe4417fd21/edit?invitationId=inv_ba6fb8c6-0ba9-4822-bb11-bcabe5e01ce5
 
 ## Data source
